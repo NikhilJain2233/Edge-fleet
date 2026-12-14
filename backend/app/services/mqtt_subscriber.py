@@ -6,7 +6,7 @@ import logging
 import aiomqtt
 from pydantic import ValidationError
 from app.services.redis_stream import publish_telemetry
-from app.models.telementary import TelemetryModel
+from app.models.telemetry import TelemetryModel
 
 logging.basicConfig(
     level=logging.INFO,

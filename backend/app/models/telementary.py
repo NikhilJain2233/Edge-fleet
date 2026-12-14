@@ -1,10 +1,7 @@
-from pydantic import BaseModel, Field
+"""Backward-compatible import for the original misspelled module name."""
 
+from app.models.telemetry import TelemetryModel
 
-class TelemetryModel(BaseModel):
-    distance: float = Field(gt=0)
-    unit: str
-
-
-# Backward-compatible alias for any existing imports of the misspelled class name.
 telementary = TelemetryModel
+
+__all__ = ["TelemetryModel", "telementary"]
