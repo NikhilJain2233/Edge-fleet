@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pydantic-settings
+redis
+sqlalchemy[asyncio]
+asyncpg
+pytest
+pytest-asyncio
+aiomqtt
+

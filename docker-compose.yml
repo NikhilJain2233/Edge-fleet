@@ -1,0 +1,39 @@
+
+services:
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: edgefleet-mqtt
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./infrastructure/mosquitto/config:/mosquitto/config
+      - mqtt_data:/mosquitto/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: edgefleet-redis
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: edgefleet-postgres
+    environment:
+      POSTGRES_USER: edgefleet
+      POSTGRES_PASSWORD: edgefleet_dev_password
+      POSTGRES_DB: edgefleet
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  mqtt_data:
+  redis_data:
+  postgres_data:
