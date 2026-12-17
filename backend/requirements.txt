@@ -7,4 +7,5 @@ asyncpg
 pytest
 pytest-asyncio
 aiomqtt
+cryptography
 

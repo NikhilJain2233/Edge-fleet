@@ -1,0 +1,41 @@
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #d7dcda;
+  background: #090b0c;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid #a8ff3e;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #a8ff3e;
+  color: #090b0c;
+}

@@ -2,9 +2,11 @@
 import asyncio
 import json
 import logging
+import ssl
 
 import aiomqtt
 from pydantic import ValidationError
+from app.core.config import settings
 from app.services.redis_stream import publish_telemetry
 from app.models.telemetry import TelemetryModel
 
@@ -15,9 +17,6 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
-MQTT_HOST = "localhost"
-MQTT_PORT = 1883
-
 MQTT_TOPIC = "edgefleet/devices/+/telemetry"
 
 
@@ -26,8 +25,15 @@ async def start_mqtt_subscriber() -> None:
 
     try:
         async with aiomqtt.Client(
-            hostname=MQTT_HOST,
-            port=MQTT_PORT,
+            hostname=settings.MQTT_HOST,
+            port=settings.MQTT_PORT,
+            username=settings.MQTT_BACKEND_USERNAME or None,
+            password=settings.MQTT_BACKEND_PASSWORD or None,
+            tls_context=(
+                ssl.create_default_context(cafile=settings.MQTT_CA_FILE or None)
+                if settings.MQTT_TLS
+                else None
+            ),
         ) as client:
             logger.info("Connected to Mosquitto!")
 
@@ -40,6 +46,15 @@ async def start_mqtt_subscriber() -> None:
                 try:
                     # Extract device ID from MQTT topic
                     topic_parts = topic.split("/")
+                    if (
+                        len(topic_parts) != 4
+                        or topic_parts[0] != "edgefleet"
+                        or topic_parts[1] != "devices"
+                        or topic_parts[3] != "telemetry"
+                        or not topic_parts[2]
+                    ):
+                        raise ValueError("Unexpected telemetry topic")
+
                     device_id = topic_parts[2]
 
                     # Decode MQTT payload
@@ -68,10 +83,16 @@ async def start_mqtt_subscriber() -> None:
                     json.JSONDecodeError,
                     UnicodeDecodeError,
                     ValidationError,
-                    IndexError,
+                    ValueError,
                 ) as error:
                     logger.warning(
                         "Invalid telemetry message | Topic: %s | Error: %s",
+                        topic,
+                        error,
+                    )
+                except Exception as error:
+                    logger.error(
+                        "Unable to publish telemetry | Topic: %s | Error: %s",
                         topic,
                         error,
                     )
@@ -81,8 +102,9 @@ async def start_mqtt_subscriber() -> None:
 
 
 if __name__ == "__main__":
-    asyncio.set_event_loop_policy(
-        asyncio.WindowsSelectorEventLoopPolicy()
-    )
+    if hasattr(asyncio, "WindowsSelectorEventLoopPolicy"):
+        asyncio.set_event_loop_policy(
+            asyncio.WindowsSelectorEventLoopPolicy()
+        )
 
     asyncio.run(start_mqtt_subscriber())

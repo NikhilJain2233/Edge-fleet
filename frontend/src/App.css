@@ -1,0 +1,523 @@
+.app-shell {
+  min-height: 100vh;
+  background: #090b0c;
+  color: #d7dcda;
+}
+
+.topbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  background: #0d0f10;
+  border-bottom: 1px solid #292d2f;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #f1f4f2;
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #a8ff3e;
+  color: #a8ff3e;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Courier New", monospace;
+}
+
+.last-updated {
+  margin-right: 8px;
+  color: #747b79;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.button {
+  height: 34px;
+  padding: 0 13px;
+  border: 1px solid #353a3c;
+  border-radius: 0;
+  background: #111415;
+  color: #cfd4d2;
+  cursor: pointer;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.button-secondary {
+  border-color: #505658;
+}
+
+.button-quiet {
+  border-color: transparent;
+  background: transparent;
+  color: #858c89;
+}
+
+.button-primary {
+  width: 100%;
+  border-color: #a8ff3e;
+  background: #a8ff3e;
+  color: #090b0c;
+  font-weight: 700;
+}
+
+.dashboard {
+  width: min(1180px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 38px 0 56px;
+}
+
+.page-heading,
+.panel-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.page-heading {
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #292d2f;
+}
+
+.eyebrow,
+.panel-kicker {
+  margin: 0 0 7px;
+  color: #a8ff3e;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-family: "Courier New", monospace;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-family: "Courier New", monospace;
+  font-size: 17px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.role-label,
+.panel-heading > span {
+  color: #747b79;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.alert {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid #7d3434;
+  background: #181010;
+  color: #ff8585;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.metric,
+.panel {
+  border: 1px solid #303537;
+  border-radius: 0;
+  background: #0d0f10;
+}
+
+.metric {
+  position: relative;
+  min-height: 128px;
+  padding: 18px;
+}
+
+.metric::before,
+.panel::before {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid #a8ff3e;
+  border-left: 1px solid #a8ff3e;
+  left: -1px;
+  top: -1px;
+}
+
+.metric > span,
+.metric small {
+  display: block;
+  color: #747b79;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.metric strong {
+  display: block;
+  margin: 18px 0 12px;
+  color: #f1f4f2;
+  font-family: "Courier New", monospace;
+  font-size: 27px;
+  line-height: 1;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-heading {
+  min-height: 68px;
+  padding: 16px 18px;
+  border-bottom: 1px solid #303537;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+}
+
+th,
+td {
+  padding: 13px 18px;
+  border-bottom: 1px solid #222627;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  color: #747b79;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+tbody tr {
+  cursor: pointer;
+}
+
+tbody tr:hover,
+tbody tr.selected {
+  background: #171a1b;
+  outline: 1px solid #3e4547;
+  outline-offset: -1px;
+}
+
+.device-select {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #dfe3e1;
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #9ba19f;
+  text-transform: uppercase;
+}
+
+.status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: #747b79;
+}
+
+.status-online::before {
+  background: #a8ff3e;
+}
+
+.status-offline::before {
+  background: #ff6060;
+}
+
+.status-panel {
+  padding-bottom: 18px;
+}
+
+.status-bar {
+  display: flex;
+  height: 10px;
+  margin: 22px 18px 18px;
+  overflow: hidden;
+  background: #222627;
+}
+
+.status-bar span.online {
+  background: #a8ff3e;
+}
+
+.status-bar span.offline {
+  background: #ff6060;
+}
+
+.status-bar span.unknown {
+  background: #747b79;
+}
+
+.status-list {
+  display: grid;
+  gap: 12px;
+  padding: 0 18px;
+  font-family: "Courier New", monospace;
+}
+
+.status-list div,
+.status-list span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.status-list span {
+  justify-content: flex-start;
+  color: #747b79;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.status-list i {
+  width: 8px;
+  height: 8px;
+}
+
+.status-list i.online {
+  background: #a8ff3e;
+}
+
+.status-list i.offline {
+  background: #ff6060;
+}
+
+.status-list i.unknown {
+  background: #747b79;
+}
+
+.chart-panel {
+  min-height: 330px;
+}
+
+.empty-state {
+  margin: 0;
+  padding: 28px 18px;
+  color: #747b79;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  text-align: center;
+}
+
+.chart-wrap {
+  padding: 8px 18px 18px;
+}
+
+.chart-empty {
+  display: grid;
+  min-height: 230px;
+  place-content: center;
+  color: #747b79;
+  font-family: "Courier New", monospace;
+  text-align: center;
+}
+
+.telemetry-chart {
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+}
+
+.chart-grid {
+  stroke: #292d2f;
+  stroke-width: 1;
+}
+
+.telemetry-chart text {
+  fill: #747b79;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+}
+
+.chart-line {
+  fill: none;
+  stroke: #a8ff3e;
+  stroke-width: 2;
+  stroke-linejoin: miter;
+  stroke-linecap: square;
+}
+
+.chart-point {
+  fill: #0d0f10;
+  stroke: #a8ff3e;
+  stroke-width: 2;
+}
+
+.chart-unit {
+  color: #747b79;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.login-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  background: #090b0c;
+}
+
+.login-panel {
+  width: min(360px, calc(100% - 32px));
+  padding: 28px;
+  border: 1px solid #303537;
+  background: #0d0f10;
+  color: #d7dcda;
+}
+
+.login-panel h1 {
+  margin-bottom: 24px;
+}
+
+.auth-description {
+  margin: -14px 0 20px;
+  color: #747b79;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.login-panel label {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 16px;
+  color: #747b79;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.login-panel input {
+  height: 40px;
+  padding: 0 11px;
+  border: 1px solid #353a3c;
+  border-radius: 0;
+  background: #090b0c;
+  color: #d7dcda;
+}
+
+.command-error {
+  margin-bottom: 12px;
+  color: #ff8585;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+}
+
+.auth-switch {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: #a8ff3e;
+  cursor: pointer;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    height: auto;
+    padding: 12px 16px;
+  }
+
+  .last-updated {
+    display: none;
+  }
+
+  .dashboard {
+    width: calc(100% - 32px);
+    padding-top: 24px;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+  }
+}

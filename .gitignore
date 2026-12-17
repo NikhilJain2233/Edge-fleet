@@ -29,3 +29,6 @@ Thumbs.db
 # Coverage
 .coverage
 htmlcov/
+
+# Per-device firmware trust configuration
+firmware/esp32/edgefleet_secrets.h

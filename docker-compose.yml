@@ -4,9 +4,11 @@ services:
     image: eclipse-mosquitto:2
     container_name: edgefleet-mqtt
     ports:
-      - "1883:1883"
+      - "127.0.0.1:1883:1883"
+    environment:
+      MOSQUITTO_DYNSEC_PASSWORD: ${MOSQUITTO_DYNSEC_PASSWORD:?Set MOSQUITTO_DYNSEC_PASSWORD to a strong local secret}
     volumes:
-      - ./infrastructure/mosquitto/config:/mosquitto/config
+      - ./infrastructure/mosquitto/config:/mosquitto/config:ro
       - mqtt_data:/mosquitto/data
     restart: unless-stopped
 
@@ -25,7 +27,7 @@ services:
     container_name: edgefleet-postgres
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-edgefleet}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in backend/.env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-edgefleet_dev_password}
       POSTGRES_DB: ${POSTGRES_DB:-edgefleet}
     ports:
       - "5432:5432"

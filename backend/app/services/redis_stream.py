@@ -3,6 +3,7 @@ import json
 import logging
 
 from app.core.connections import redis_client
+from app.models.telemetry import TelemetryModel
 
 logger = logging.getLogger(__name__)
 
@@ -11,7 +12,7 @@ TELEMETRY_STREAM = "edgefleet:telemetry"
 
 async def publish_telemetry(
     device_id: str,
-    telemetry,
+    telemetry: TelemetryModel,
 ) -> str:
     """
     Publish validated telemetry to Redis Streams.
